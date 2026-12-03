@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>U:Stream link bookmarklet</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #ddd; background: #111; }
+  a.bookmarklet { display: inline-block; padding: 12px 18px; border-radius: 10px; background: #3b82f6; color: #fff; text-decoration: none; font-weight: 600; cursor: grab; }
+  code { background: #1e1e1e; padding: 2px 6px; border-radius: 4px; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Ссылка на запись U:Stream из Moodle — в один клик</h1>
+<p>Записи в Moodle встроены как LTI-iframe, прямой ссылки не видно. Этот букмарклет открывает страницу
+плеера в Moodle, вытаскивает из LTI-формы <code>custom_id</code> и копирует в буфер обмена ссылку
+<code>https://ustream.univie.ac.at/paella8/ui/watch.html?id=…</code> — её вставляете в UstreamDL.</p>
+
+<h2>Установка</h2>
+<ol>
+  <li>Откройте панель закладок браузера (⌘⇧B в Chrome / Safari).</li>
+  <li>Перетащите эту кнопку на панель закладок:</li>
+</ol>
+<p><a class="bookmarklet" href="javascript:(async()=>{const f=[...document.querySelectorAll('iframe[src*=&quot;streamlti/launch.php&quot;]')][0];if(!f){alert('На этой странице нет встроенного плеера U:Stream. Откройте саму запись (не страницу курса).');return}const h=await(await fetch(f.src,{credentials:'include'})).text();const m=h.match(/name=&quot;custom_id&quot;[^&gt;]*value=&quot;([0-9a-f-]{36})&quot;/i)||h.match(/custom_id=([0-9a-f-]{36})/i);if(!m){alert('custom_id не найден — откройте запись и попробуйте снова.');return}const tool=(h.match(/name=&quot;custom_tool&quot;[^&gt;]*value=&quot;([^&quot;]+)&quot;/i)||[])[1]||'paella8/ui/watch.html';const url='https://ustream.univie.ac.at/'+tool+'?id='+m[1];try{await navigator.clipboard.writeText(url);alert('Скопировано:\n'+url)}catch(e){prompt('Скопируйте ссылку:',url)}})();">🔗 U:Stream ссылка</a>
+<h2>Как пользоваться</h2>
+<ol>
+  <li>В Moodle откройте <b>саму запись</b> (страница с плеером, не обзор курса).</li>
+  <li>Нажмите закладку «U:Stream ссылка» — ссылка скопируется.</li>
+  <li>Вставьте её в UstreamDL (⌘V) → «Показать». Для всего курса включите «весь курс».</li>
+</ol>
+<p>Либо ещё проще: в UstreamDL нажмите «Найти курс» и введите название курса — ссылка не нужна вообще.</p>
+<p>Исходник (для проверки, что внутри):</p>
+<pre style="white-space:pre-wrap;font-size:12px;background:#1a1a1a;padding:10px;border-radius:8px">javascript:(async()=>{
+  const f=[...document.querySelectorAll('iframe[src*="streamlti/launch.php"]')][0];
+  if(!f){alert('На этой странице нет встроенного плеера U:Stream. Откройте саму запись.');return}
+  const h=await(await fetch(f.src,{credentials:'include'})).text();
+  const m=h.match(/name="custom_id"[^&gt;]*value="([0-9a-f-]{36})"/i)||h.match(/custom_id=([0-9a-f-]{36})/i);
+  if(!m){alert('custom_id не найден');return}
+  const tool=(h.match(/name="custom_tool"[^&gt;]*value="([^"]+)"/i)||[])[1]||'paella8/ui/watch.html';
+  const url='https://ustream.univie.ac.at/'+tool+'?id='+m[1];
+  try{await navigator.clipboard.writeText(url);alert('Скопировано:
+'+url)}catch(e){prompt('Скопируйте ссылку:',url)}
+})();</pre>
+</body>
+</html>

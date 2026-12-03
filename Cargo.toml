@@ -1,0 +1,25 @@
+[package]
+name = "ustream-dl"
+version = "0.1.1"
+edition = "2021"
+license = "MIT"
+description = "Native macOS/Windows downloader for Opencast lectures (U:Stream) built with Rune"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a", default-features = true, features = ["keys-overlay"] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a", default-features = true }
+rune-theme-opencode = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "json"] }
+
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "6e789ba9c41d79d31ec8ce5d6255e62d259d1c7a" }
